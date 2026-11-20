@@ -6,12 +6,16 @@
   <title>Espace 23 — Clinique dentaire à Avignon</title>
   <meta name="description" content="Clinique dentaire Espace 23 au centre d'Avignon depuis 1985 : parodontie, chirurgie implantaire, esthétique dentaire, soins enfants.">
   <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="intro.js" defer></script>
   <script src="team.js" defer></script>
+  <script src="services.js" defer></script>
 </head>
 <body>
   <!-- Centered masthead: the wordmark starts huge in the intro and docks here on scroll -->
@@ -27,7 +31,8 @@
     <div class="intro__copy">
       <span class="intro__sub">Clinique dentaire</span>
       <span class="intro__rule" aria-hidden="true"></span>
-      <h1 class="intro__title">La dentisterie moderne au cœur d’Avignon</h1>
+      <h1 class="visually-hidden">Espace 23 — Clinique dentaire à Avignon</h1>
+      <div class="intro__cta"><a class="cta" href="tel:+33490861402" aria-label="Prendre rendez-vous — appeler le secrétariat au +33 4 90 86 14 02">Prendre rendez-vous</a></div>
     </div>
     <div class="intro__cue-wrap">
       <a class="intro__cue" href="#planche">
@@ -50,7 +55,6 @@
       <section class="team" aria-labelledby="team-title">
         <div class="team__head">
           <h2 id="team-title" class="team__title">L'équipe</h2>
-          <p class="team__lede">Soins enfants, parodontie, chirurgie implantaire et esthétique dentaire — trois praticiennes vous accueillent sur rendez-vous.</p>
         </div>
 
         <div class="team__tabs" role="tablist" aria-label="Praticiennes">
@@ -98,6 +102,74 @@
     </div>
   </main>
 
+  <section class="services" id="soins" aria-labelledby="services-title">
+    <!-- Scattered image gallery: positions are % of the board (desktop); mobile uses a staggered two-column flow -->
+    <div class="scatter" aria-hidden="true">
+      <!-- colour and black-and-white images alternate across the board; x/y/w = desktop %, mx/my/mw = mobile %, z = parallax depth -->
+      <figure class="scatter__item" style="--x:5; --y:6; --w:13; --mx:6; --my:0; --mw:38; --z:0.6"><img src="Images/Images_services/service-05.jpg" width="736" height="1041" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:22; --y:0; --w:12; --mx:54; --my:3.37; --mw:34; --z:-0.4"><img src="Images/Images_services/service-01.jpg" width="864" height="1152" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:8; --y:46; --w:12; --mx:10; --my:15.87; --mw:36; --z:0.9"><img src="Images/Images_services/service-09.jpg" width="736" height="1079" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:39; --y:14; --w:20; --mx:14; --my:31.73; --mw:72; --z:-0.2"><img src="Images/Images_services/service-08.jpg" width="595" height="820" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:75; --y:5; --w:16; --mx:50; --my:17.31; --mw:46; --z:0.5"><img src="Images/Images_services/service-11.jpg" width="736" height="692" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:63; --y:0; --w:11; --mx:8; --my:59.13; --mw:34; --z:-0.7"><img src="Images/Images_services/service-02.jpg" width="736" height="920" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:64; --y:42; --w:11; --mx:56; --my:57.21; --mw:34; --z:0.8"><img src="Images/Images_services/service-10.jpg" width="736" height="1104" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:88; --y:44; --w:10; --mx:58; --my:87.02; --mw:32; --z:-0.5"><img src="Images/Images_services/service-04.jpg" width="398" height="528" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:22; --y:62; --w:25; --mx:8; --my:72.6; --mw:70; --z:0.3"><img src="Images/Images_services/service-07.jpg" width="735" height="494" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="scatter__item" style="--x:76; --y:66; --w:12; --mx:10; --my:88.46; --mw:36; --z:-0.8"><img src="Images/Images_services/service-03.jpg" width="440" height="440" alt="" loading="lazy" decoding="async"></figure>
+    </div>
+
+    <div class="services__body">
+      <div class="services__head">
+        <h2 id="services-title" class="services__title">Les soins</h2>
+      </div>
+
+      <ul class="svc">
+        <li class="svc__item">
+          <h3 class="svc__name">Soins adultes et enfants</h3>
+          <div class="svc__text">
+            <p class="svc__desc">Avant tout soin, un temps d’écoute pour établir un plan de traitement personnalisé, accompagné de conseils d’hygiène bucco-dentaire et d’alimentation — pour les adultes comme pour les plus jeunes patients.</p>
+          </div>
+        </li>
+        <li class="svc__item">
+          <h3 class="svc__name">Prothèse et occlusion</h3>
+          <div class="svc__text">
+            <p class="svc__desc">Réhabilitation des rapports dentaires pour un bon fonctionnement de la mastication. Réglage et contrôle de l’occlusion de toutes les prothèses avant leur mise en place.</p>
+          </div>
+        </li>
+        <li class="svc__item">
+          <h3 class="svc__name">Radiologie dentaire</h3>
+          <div class="svc__text">
+            <p class="svc__desc">Radiographie panoramique et imagerie scanner cone beam 3D.</p>
+          </div>
+        </li>
+        <li class="svc__item">
+          <h3 class="svc__name">Parodontie et soins des gencives</h3>
+          <div class="svc__text">
+            <p class="svc__desc">Étude au microscope, lithotritie (assainissement sous-gingival) et thérapie photodynamique au laser.</p>
+          </div>
+        </li>
+        <li class="svc__item">
+          <h3 class="svc__name">Chirurgie implantaire</h3>
+          <div class="svc__text">
+            <p class="svc__desc">Un bloc opératoire dédié à la chirurgie avancée, dans le strict respect de l’hygiène : greffes osseuses, comblements sinusiens et pose d’implants français Biotech, conçus par le Dr Francis Poulmaire et suivis depuis plus de 30 ans.</p>
+          </div>
+        </li>
+        <li class="svc__item">
+          <h3 class="svc__name">Esthétique dentaire</h3>
+          <div class="svc__text">
+            <p class="svc__desc">Analyse du sourire avec support photographique, étude de la dentition et de l’harmonie du bas du visage : éclaircissement dentaire, facettes et coiffes céramo-céramiques. Tous nos travaux prothétiques sont réalisés dans nos locaux.</p>
+          </div>
+        </li>
+        <li class="svc__item">
+          <h3 class="svc__name">Aligneurs invisibles</h3>
+          <div class="svc__text">
+            <p class="svc__desc">Les gouttières transparentes permettent le réalignement des dents.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="footer__inner">
       <div class="footer__brand">
@@ -126,7 +198,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
           <span>Appeler <span class="fbtn__num">+33 4 90 86 14 02</span></span>
         </a>
-        <a class="fbtn fbtn--line" href="https://maps.google.com/?q=23+rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">
+        <a class="fbtn fbtn--line" href="https://maps.google.com/?q=23+Rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
           <span>Itinéraire</span>
         </a>
@@ -143,8 +215,8 @@
 
       <div class="footer__col">
         <h2 class="footer__head">Adresse</h2>
-        <address class="footer__address">23 rue de la République<br>84000 Avignon, France</address>
-        <a class="footer__link" href="https://maps.google.com/?q=23+rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">Itinéraire <span aria-hidden="true">→</span></a>
+        <address class="footer__address">23 Rue de la République<br>84000 Avignon, France</address>
+        <a class="footer__link" href="https://maps.google.com/?q=23+Rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">Itinéraire <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="footer__col footer__col--cta">

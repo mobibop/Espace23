@@ -40,7 +40,7 @@
   measure();
 })();
 
-// "23" number roll: every 10 s each digit slides up out of its mask and rolls back in
+// "23" number roll: every 7 s each digit slides up out of its mask and rolls back in
 // from below, staggered and slowed down (inspired by anime.js splitText word slides).
 (() => {
   const digits = [...document.querySelectorAll(".ch--num")];
@@ -49,7 +49,7 @@
 
   const DURATION = 3200;   // one full roll per digit (ms)
   const STAGGER = 320;     // delay between "2" and "3" (ms)
-  const EVERY = 10000;     // trigger interval (ms)
+  const EVERY = 7000;      // trigger interval (ms)
 
   const keyframes = [
     { transform: "translateY(0)",     easing: "cubic-bezier(.55, 0, .45, 1)" },
