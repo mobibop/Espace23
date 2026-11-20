@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace 23 — Clinique dentaire à Avignon</title>
+  <meta name="description" content="Clinique dentaire Espace 23 au centre d'Avignon depuis 1985 : parodontie, chirurgie implantaire, esthétique dentaire, soins enfants.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="intro.js" defer></script>
+  <script src="team.js" defer></script>
+</head>
+<body>
+  <!-- Centered masthead: the wordmark starts huge in the intro and docks here on scroll -->
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="Espace 23 — Clinique dentaire">
+      <span class="wordmark__big" aria-hidden="true"><span class="ch" style="--i:0">E</span><span class="ch" style="--i:1">s</span><span class="ch" style="--i:2">p</span><span class="ch" style="--i:3">a</span><span class="ch" style="--i:4">c</span><span class="ch" style="--i:5">e</span><span class="ch" style="--i:6">&nbsp;</span><span class="ch ch--num" style="--i:7">2</span><span class="ch ch--num" style="--i:8">3</span></span>
+    </a>
+    <span class="masthead__sub">Clinique dentaire</span>
+  </header>
+
+  <!-- Opening animation -->
+  <section class="intro" id="top">
+    <div class="intro__copy">
+      <span class="intro__sub">Clinique dentaire</span>
+      <span class="intro__rule" aria-hidden="true"></span>
+      <h1 class="intro__title">La dentisterie moderne au cœur d’Avignon</h1>
+    </div>
+    <div class="intro__cue-wrap">
+      <a class="intro__cue" href="#planche">
+        <span>Défiler</span>
+        <span class="intro__cue-line" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <main class="hero">
+    <div class="wrap">
+      <figure class="plate" id="planche">
+        <div class="plate__frame">
+          <img src="Images/hero.jpg" width="1536" height="1024"
+             alt="Planche illustrée d'instruments et objets dentaires : miroir, sonde, molaire, fil dentaire, brosse à dents, bain de bouche, curette, dentifrice et implant."
+            >
+        </div>
+      </figure>
+
+      <section class="team" aria-labelledby="team-title">
+        <div class="team__head">
+          <h2 id="team-title" class="team__title">L'équipe</h2>
+          <p class="team__lede">Soins enfants, parodontie, chirurgie implantaire et esthétique dentaire — trois praticiennes vous accueillent sur rendez-vous.</p>
+        </div>
+
+        <div class="team__tabs" role="tablist" aria-label="Praticiennes">
+          <button type="button" role="tab" aria-selected="true" id="tab-dr-poulmaire" aria-controls="dr-poulmaire" data-target="dr-poulmaire">Dr Poulmaire</button>
+          <button type="button" role="tab" aria-selected="false" id="tab-dr-foch" aria-controls="dr-foch" data-target="dr-foch">Dr Foch</button>
+          <button type="button" role="tab" aria-selected="false" id="tab-dr-saussine" aria-controls="dr-saussine" data-target="dr-saussine">Dr Saussine</button>
+        </div>
+
+        <div class="team__grid">
+          <article class="bio is-active" id="dr-poulmaire" role="tabpanel" aria-labelledby="tab-dr-poulmaire">
+            <h3 class="bio__name">Dr Sylvie Poulmaire</h3>
+            <p class="bio__role">Docteur en chirurgie dentaire</p>
+            <ul class="bio__list">
+              <li>Diplômée de la Faculté d'Odontologie de Montpellier</li>
+              <li>D.U. de Biomatériaux et Systèmes Implantables — Faculté de médecine de Bordeaux II</li>
+            </ul>
+            <a class="bio__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener"><span>N° Ordre</span> 844008870</a>
+          </article>
+
+          <article class="bio" id="dr-foch" role="tabpanel" aria-labelledby="tab-dr-foch">
+            <h3 class="bio__name">Dr Marie-Hélène Foch</h3>
+            <p class="bio__role">Docteur en chirurgie dentaire</p>
+            <ul class="bio__list">
+              <li>Diplômée de la Faculté d'Odontologie de Toulouse</li>
+              <li>C.E.S. d'Anatomo-pathologie — Paris VII</li>
+              <li>C.E.S. de Parodontologie — Paris VII</li>
+              <li>C.U. Laser — Paris VII</li>
+              <li>C.E.S. d'Occlusodontie — Marseille</li>
+            </ul>
+            <a class="bio__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener"><span>N° Ordre</span> 844012690</a>
+          </article>
+
+          <article class="bio" id="dr-saussine" role="tabpanel" aria-labelledby="tab-dr-saussine">
+            <h3 class="bio__name">Dr Marion Saussine</h3>
+            <p class="bio__role">Docteur en chirurgie dentaire</p>
+            <ul class="bio__list">
+              <li>Diplômée de la Faculté d'Odontologie de Montpellier</li>
+              <li>C.E.U. de Prothèse fixée — Faculté d'Odontologie de Marseille</li>
+              <li>C.E.U. d'Occlusodontie — Marseille</li>
+            </ul>
+            <a class="bio__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener"><span>N° Ordre</span> 844012179</a>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a class="footer__logo" href="#top">
+          <img src="Images/tooth-cream.png" width="64" height="96" alt="">
+          <span class="footer__logo-text">
+            <span class="footer__logo-name">Espace 23</span>
+            <span class="footer__logo-sub">Clinique dentaire</span>
+          </span>
+        </a>
+        <p class="footer__tagline">La dentisterie moderne au cœur d’Avignon, depuis 1985.</p>
+        <ul class="footer__contact">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+            <a href="tel:+33490861402">+33 4 90 86 14 02</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <span>Avignon, France</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__actions">
+        <a class="fbtn fbtn--line" href="tel:+33490861402">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          <span>Appeler <span class="fbtn__num">+33 4 90 86 14 02</span></span>
+        </a>
+        <a class="fbtn fbtn--line" href="https://maps.google.com/?q=23+rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span>Itinéraire</span>
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__head">Horaires</h2>
+        <dl class="footer__hours">
+          <dt>Lundi – Jeudi</dt><dd>9h–13h · 14h–19h</dd>
+          <dt>Vendredi</dt><dd>9h–13h · 14h–18h</dd>
+        </dl>
+        <p class="footer__note">Sur rendez-vous</p>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__head">Adresse</h2>
+        <address class="footer__address">23 rue de la République<br>84000 Avignon, France</address>
+        <a class="footer__link" href="https://maps.google.com/?q=23+rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">Itinéraire <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="footer__col footer__col--cta">
+        <h2 class="footer__head">Rendez-vous</h2>
+        <p class="footer__note">Prenez rendez-vous par téléphone, du lundi au vendredi.</p>
+        <a class="footer__call" href="tel:+33490861402">
+          <span class="footer__call-num">+33 4 90 86 14 02</span>
+          <span class="footer__call-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <img class="footer__scene" src="Images/footer.jpg" width="1672" height="546" alt="" loading="lazy">
+  </footer>
+</body>
+</html>
