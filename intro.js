@@ -5,18 +5,22 @@
   const wm = document.querySelector(".wordmark");
   const big = document.querySelector(".wordmark__big");
   const intro = document.querySelector(".intro");
+  const copy = document.querySelector(".intro__copy");
+  const cue = document.querySelector(".intro__cue-wrap");
   if (!bar || !wm || !big || !intro) return;
 
   let y0 = 0, y1 = 0, s1 = 0.15, end = 1;
+  let docked = null, ticking = false, lastW = 0;
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   function measure() {
+    lastW = window.innerWidth;
     const vh = intro.offsetHeight;
     const bigH = big.offsetHeight;
     const barH = bar.offsetHeight;
-    const docked = window.innerWidth < 768 ? 30 : 40; // final title size (px)
+    const target = lastW < 768 ? 30 : 40;    // final title size (px)
     const size = parseFloat(getComputedStyle(big).fontSize);
-    s1 = docked / size;
+    s1 = target / size;
     y0 = vh * 0.44 - bigH / 2;               // centred-ish in the intro
     y1 = (barH - 14 - bigH * s1) / 2;        // centred in the bar, above the subtitle
     end = vh * 0.7;                          // scroll distance for the transition
@@ -24,18 +28,26 @@
     update();
   }
 
+  // Per frame: only compositor-friendly writes (transform / opacity) on the elements that
+  // move — no page-wide CSS variables, no layout reads — so phones keep a steady 60fps.
   function update() {
+    ticking = false;
     const p = Math.min(1, Math.max(0, window.scrollY / end));
     const e = ease(p);
     const s = 1 + (s1 - 1) * e;
     const y = y0 + (y1 - y0) * e;
-    wm.style.transform = `translate(-50%, ${y}px) scale(${s})`;
-    root.style.setProperty("--p", p.toFixed(3));
-    bar.classList.toggle("is-docked", p >= 1);
+    wm.style.transform = `translate3d(-50%, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+    if (copy) copy.style.opacity = Math.max(0, 1 - p * 2.2).toFixed(3);
+    if (cue) cue.style.opacity = Math.max(0, 1 - p * 3).toFixed(3);
+    const d = p >= 1;
+    if (d !== docked) { docked = d; bar.classList.toggle("is-docked", d); }
   }
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", measure);
+  window.addEventListener("scroll", request, { passive: true });
+  // Mobile browsers fire `resize` whenever the address bar slides in/out while scrolling;
+  // the intro is sized in svh (stable), so only re-measure when the width really changes.
+  window.addEventListener("resize", () => { if (window.innerWidth !== lastW) measure(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
 })();

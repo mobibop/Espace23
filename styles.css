@@ -80,7 +80,7 @@ a { color: inherit; text-decoration: none; }
   top: calc(44% + var(--wm-h, var(--wm-size)) / 2 + 24px);
   display: flex; flex-direction: column; align-items: center; gap: 22px;
   padding: 0 var(--gutter); text-align: center;
-  opacity: calc(1 - var(--p, 0) * 2.2);
+  /* fades out on scroll: opacity set per frame by intro.js */
 }
 .intro__sub {
   margin-top: -6px;
@@ -93,47 +93,25 @@ a { color: inherit; text-decoration: none; }
 }
 @keyframes draw { to { transform: scaleX(1); } }
 .intro__cta {
-  opacity: 0; transform: translateY(12px);
-  animation: fadeUp 1s var(--ease) 1.45s forwards;
+  margin-top: 4px;
+  /* same entrance, same moment as "Clinique dentaire" */
+  opacity: 0; animation: fadeIn 1s ease 1s forwards;
 }
-@keyframes fadeUp { to { opacity: 1; transform: none; } }
 
-/* Appointment button (intro) — floats above the page:
-   a soft top highlight, layered shadows falling below, and a blurred elliptical
-   "floor" shadow underneath that spreads and fades as the button lifts. */
+/* Appointment button (intro) — set exactly like "Clinique dentaire" (same face, size, tracking,
+   capitals and grey) on a white fill, with a fine outline in the same grey. */
 .cta {
-  position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center;
-  height: 48px; padding: 0 30px; border-radius: 999px;
-  background: linear-gradient(to bottom, #2E2C28, var(--ink) 55%, #0E0D0B);
-  color: var(--white);
-  font: 500 15px/1 var(--sans); letter-spacing: -0.015em; white-space: nowrap;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .14),      /* top edge catching the light */
-    0 1px 2px rgba(27, 26, 23, .25),             /* contact */
-    0 8px 16px -6px rgba(27, 26, 23, .30),       /* near shade */
-    0 22px 36px -14px rgba(27, 26, 23, .32);     /* long, soft falloff */
-  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  /* right padding trims the trailing letter-spacing so the label stays optically centred */
+  height: 42px; padding: 0 calc(26px - .22em) 0 26px; border-radius: 999px;
+  background: var(--white);
+  border: 1px solid rgba(94, 90, 80, .3);
+  color: var(--ink-soft);
+  font: 400 clamp(12px, 1.1vw, 15px)/1 var(--sans);
+  letter-spacing: .22em; text-transform: uppercase; white-space: nowrap;
+  transition: color .3s ease, border-color .3s ease;
 }
-.cta::after {
-  content: ""; position: absolute; z-index: -1;
-  left: 12%; right: 12%; bottom: -14px; height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(27, 26, 23, .28), rgba(27, 26, 23, 0));
-  filter: blur(3px);
-  transition: transform .5s var(--ease), opacity .5s var(--ease);
-}
-.cta:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .16),
-    0 1px 2px rgba(27, 26, 23, .18),
-    0 12px 22px -8px rgba(27, 26, 23, .32),
-    0 30px 48px -18px rgba(27, 26, 23, .36);
-}
-.cta:hover::after { transform: translateY(3px) scaleX(1.12); opacity: .7; }
-.cta:active { transform: translateY(-1px); }
-.cta:active::after { transform: none; opacity: 1; }
+.cta:hover { color: var(--ink); border-color: rgba(27, 26, 23, .6); }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -143,10 +121,10 @@ a { color: inherit; text-decoration: none; }
 .intro__cue {
   position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 10px;
-  font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft);
+  padding-left: .22em; /* re-centre against the trailing tracking */
   opacity: 0; animation: fadeIn .8s ease 1.8s forwards;
 }
-.intro__cue-wrap { opacity: calc(1 - var(--p, 0) * 3); }
 .intro__cue-line { position: relative; width: 1px; height: 44px; background: var(--rule); overflow: hidden; }
 .intro__cue-line::after {
   content: ""; position: absolute; inset: 0; background: var(--ink);
@@ -329,7 +307,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 .footer__logo { display: inline-flex; align-items: center; gap: 14px; }
-.footer__logo img { width: auto; height: 52px; }
 .footer__logo-text { display: flex; flex-direction: column; gap: 6px; }
 .footer__logo-name { font-size: 36px; line-height: 1; letter-spacing: -0.01em; }
 .footer__logo-sub { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
@@ -435,7 +412,6 @@ a { color: inherit; text-decoration: none; }
 
   .footer__brand { text-align: center; padding-bottom: 28px; }
   .footer__logo { flex-direction: column; gap: 12px; }
-  .footer__logo img { height: 48px; }
   .footer__logo-text { align-items: center; }
   .footer__logo-name { font-size: 34px; }
   .footer__logo-sub { font-size: 12px; letter-spacing: .18em; }
