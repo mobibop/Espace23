@@ -1,32 +1,42 @@
-// Services gallery — depth parallax: every image drifts at its own speed (--z) while the
-// board scrolls past, so the scattered layout reads as layers floating above the page.
+// Services: the item crossing a reference line becomes active; the sticky stage swaps to
+// that item's animated scene (scroll-linked, like a feature tour).
 (() => {
-  const board = document.querySelector(".scatter");
-  if (!board || !("IntersectionObserver" in window)) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const items = [...document.querySelectorAll(".flow__item")];
+  const scenes = [...document.querySelectorAll(".stage__canvas .scene")];
+  const dots = [...document.querySelectorAll(".stage__dots button")];
+  if (!items.length || items.length !== scenes.length) return;
 
-  const items = [...board.querySelectorAll(".scatter__item")];
-  const depth = items.map((el) => parseFloat(el.style.getPropertyValue("--z")) || 0);
-  const mobile = matchMedia("(max-width: 767px)");
-  let ticking = false, visible = false;
+  const mobile = matchMedia("(max-width: 899px)");
+  let current = -1, ticking = false;
 
-  function frame() {
-    ticking = false;
-    const vh = innerHeight;
-    const strength = mobile.matches ? 0.06 : 0.12; // px of drift per px from viewport centre
-    items.forEach((el, i) => {
-      const r = el.getBoundingClientRect();
-      // distance of the image's centre from the viewport centre (minus the drift already applied)
-      const applied = parseFloat(el.style.getPropertyValue("--py")) || 0;
-      const offset = r.top - applied + r.height / 2 - vh / 2;
-      el.style.setProperty("--py", (-offset * depth[i] * strength).toFixed(1) + "px");
-    });
+  function set(i) {
+    if (i === current) return;
+    current = i;
+    items.forEach((el, k) => el.classList.toggle("is-active", k === i));
+    scenes.forEach((el, k) => el.classList.toggle("is-active", k === i));
+    dots.forEach((el, k) => el.classList.toggle("is-active", k === i));
   }
-  const request = () => { if (visible && !ticking) { ticking = true; requestAnimationFrame(frame); } };
 
-  // only track scroll while the board is on screen
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; request(); }, { rootMargin: "20% 0px" })
-    .observe(board);
+  function update() {
+    ticking = false;
+    // desktop: middle of the viewport; mobile: middle of the area left below the sticky stage
+    const line = innerHeight * (mobile.matches ? 0.7 : 0.5);
+    let idx = 0;
+    items.forEach((el, k) => { if (el.getBoundingClientRect().top <= line) idx = k; });
+    set(idx);
+  }
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  function goTo(i) {
+    const el = items[i];
+    const line = innerHeight * (mobile.matches ? 0.7 : 0.5);
+    const y = el.getBoundingClientRect().top + scrollY - line + 40;
+    scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  items.forEach((el, i) => el.addEventListener("click", () => goTo(i)));
+  dots.forEach((el, i) => el.addEventListener("click", () => goTo(i)));
+
   addEventListener("scroll", request, { passive: true });
   addEventListener("resize", request);
+  update();
 })();

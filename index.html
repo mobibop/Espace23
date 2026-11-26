@@ -6,16 +6,31 @@
   <title>Espace 23 — Clinique dentaire à Avignon</title>
   <meta name="description" content="Clinique dentaire Espace 23 au centre d'Avignon depuis 1985 : parodontie, chirurgie implantaire, esthétique dentaire, soins enfants.">
   <meta name="theme-color" content="#FFFFFF">
+  <!-- Link previews (iMessage, WhatsApp, Slack, social) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Espace 23">
+  <meta property="og:title" content="Espace 23 — Clinique dentaire à Avignon">
+  <meta property="og:description" content="Clinique dentaire au centre d'Avignon depuis 1985 : parodontie, chirurgie implantaire, esthétique dentaire, soins enfants.">
+  <meta property="og:url" content="https://mobibop.github.io/Espace23/">
+  <meta property="og:image" content="https://mobibop.github.io/Espace23/og-image.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Espace 23 — Clinique dentaire · Avignon">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mobibop.github.io/Espace23/og-image.png">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
   <script src="intro.js" defer></script>
-  <script src="team.js" defer></script>
   <script src="services.js" defer></script>
+  <script src="team.js" defer></script>
+  <script src="booking.js" defer></script>
 </head>
 <body>
   <!-- Centered masthead: the wordmark starts huge in the intro and docks here on scroll -->
@@ -24,6 +39,7 @@
       <span class="wordmark__big" aria-hidden="true"><span class="ch" style="--i:0">E</span><span class="ch" style="--i:1">s</span><span class="ch" style="--i:2">p</span><span class="ch" style="--i:3">a</span><span class="ch" style="--i:4">c</span><span class="ch" style="--i:5">e</span><span class="ch" style="--i:6">&nbsp;</span><span class="ch ch--num" style="--i:7">2</span><span class="ch ch--num" style="--i:8">3</span></span>
     </a>
     <span class="masthead__sub">Clinique dentaire</span>
+    <button type="button" class="cta masthead__cta" data-booking>Rendez-vous</button>
   </header>
 
   <!-- Opening animation -->
@@ -32,203 +48,391 @@
       <span class="intro__sub">Clinique dentaire</span>
       <span class="intro__rule" aria-hidden="true"></span>
       <h1 class="visually-hidden">Espace 23 — Clinique dentaire à Avignon</h1>
-      <div class="intro__cta"><a class="cta" href="tel:+33490861402" aria-label="Prendre rendez-vous — appeler le secrétariat au +33 4 90 86 14 02">Prendre rendez-vous</a></div>
+      <div class="intro__cta">
+        <button type="button" class="cta" data-booking>Prendre rendez-vous</button>
+      </div>
     </div>
     <div class="intro__cue-wrap">
-      <a class="intro__cue" href="#planche">
+      <a class="intro__cue" href="#soins">
         <span>Défiler</span>
         <span class="intro__cue-line" aria-hidden="true"></span>
       </a>
     </div>
   </section>
 
-  <main class="hero">
-    <div class="wrap">
-      <figure class="plate" id="planche">
-        <div class="plate__frame">
-          <img src="Images/hero.jpg" width="1536" height="1024"
-             alt="Planche illustrée d'instruments et objets dentaires : miroir, sonde, molaire, fil dentaire, brosse à dents, bain de bouche, curette, dentifrice et implant."
-            >
-        </div>
-      </figure>
+  <main>
+    <!-- ================= Services: scroll-linked list + sticky animated stage ================= -->
+    <section class="services" id="soins" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="services-title" class="section-title">Les soins</h2>
+        </header>
 
-      <section class="team" aria-labelledby="team-title">
-        <div class="team__head">
-          <h2 id="team-title" class="team__title">L'équipe</h2>
-        </div>
+        <div class="flow">
+          <ol class="flow__list">
+            <li class="flow__item is-active">
+              <span class="flow__num">01</span>
+              <h3 class="flow__name">Soins adultes et enfants</h3>
+              <p class="flow__desc">Avant tout soin, un temps d’écoute pour établir un plan de traitement personnalisé, accompagné de conseils d’hygiène bucco-dentaire et d’alimentation — pour les adultes comme pour les plus jeunes patients.</p>
+            </li>
+            <li class="flow__item">
+              <span class="flow__num">02</span>
+              <h3 class="flow__name">Prothèse et occlusion</h3>
+              <p class="flow__desc">Réhabilitation des rapports dentaires pour un bon fonctionnement de la mastication. Réglage et contrôle de l’occlusion de toutes les prothèses avant leur mise en place.</p>
+            </li>
+            <li class="flow__item">
+              <span class="flow__num">03</span>
+              <h3 class="flow__name">Radiologie dentaire</h3>
+              <p class="flow__desc">Radiographie panoramique et imagerie scanner cone beam 3D.</p>
+            </li>
+            <li class="flow__item">
+              <span class="flow__num">04</span>
+              <h3 class="flow__name">Parodontie et soins des gencives</h3>
+              <p class="flow__desc">Étude au microscope, lithotritie (assainissement sous-gingival) et thérapie photodynamique au laser.</p>
+            </li>
+            <li class="flow__item">
+              <span class="flow__num">05</span>
+              <h3 class="flow__name">Chirurgie implantaire</h3>
+              <p class="flow__desc">Un bloc opératoire dédié à la chirurgie avancée, dans le strict respect de l’hygiène : greffes osseuses, comblements sinusiens et pose d’implants français Biotech, conçus par le Dr Francis Poulmaire et suivis depuis plus de 30 ans.</p>
+            </li>
+            <li class="flow__item">
+              <span class="flow__num">06</span>
+              <h3 class="flow__name">Esthétique dentaire</h3>
+              <p class="flow__desc">Analyse du sourire avec support photographique, étude de la dentition et de l’harmonie du bas du visage : éclaircissement dentaire, facettes et coiffes céramo-céramiques. Tous nos travaux prothétiques sont réalisés dans nos locaux.</p>
+            </li>
+            <li class="flow__item">
+              <span class="flow__num">07</span>
+              <h3 class="flow__name">Aligneurs invisibles</h3>
+              <p class="flow__desc">Les gouttières transparentes permettent le réalignement des dents.</p>
+            </li>
+          </ol>
 
-        <div class="team__tabs" role="tablist" aria-label="Praticiennes">
-          <button type="button" role="tab" aria-selected="true" id="tab-dr-poulmaire" aria-controls="dr-poulmaire" data-target="dr-poulmaire">Dr Poulmaire</button>
-          <button type="button" role="tab" aria-selected="false" id="tab-dr-foch" aria-controls="dr-foch" data-target="dr-foch">Dr Foch</button>
-          <button type="button" role="tab" aria-selected="false" id="tab-dr-saussine" aria-controls="dr-saussine" data-target="dr-saussine">Dr Saussine</button>
-        </div>
+          <div class="flow__stage" aria-hidden="true">
+            <div class="stage">
 
-        <div class="team__grid">
-          <article class="bio is-active" id="dr-poulmaire" role="tabpanel" aria-labelledby="tab-dr-poulmaire">
-            <h3 class="bio__name">Dr Sylvie Poulmaire</h3>
-            <p class="bio__role">Docteur en chirurgie dentaire</p>
-            <ul class="bio__list">
-              <li>Diplômée de la Faculté d'Odontologie de Montpellier</li>
-              <li>D.U. de Biomatériaux et Systèmes Implantables — Faculté de médecine de Bordeaux II</li>
-            </ul>
-            <a class="bio__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener"><span>N° Ordre</span> 844008870</a>
+              <div class="stage__canvas">
+                <!-- 1 · Soins adultes et enfants: adult + child tooth, sparkles -->
+                <svg class="scene scene--care is-active" viewBox="0 0 400 300">
+                  <ellipse class="shadow s1" cx="160" cy="262" rx="52" ry="7"/>
+                  <ellipse class="shadow s2" cx="284" cy="262" rx="30" ry="5"/>
+                  <g class="bob b1"><g transform="translate(160 146) scale(.74) translate(-200 -206)">
+                    <path class="tooth draw" d="M200 110 C180 96 150 92 136 110 C120 130 122 170 132 200 C140 225 146 260 152 300 C155 318 172 320 176 300 C182 270 186 245 200 245 C214 245 218 270 224 300 C228 320 245 318 248 300 C254 260 260 225 268 200 C278 170 280 130 264 110 C250 92 220 96 200 110 Z"/>
+                    <path class="ln shine" d="M158 122 C146 134 144 152 148 170"/>
+                  </g></g>
+                  <g class="bob b2"><g transform="translate(284 196) scale(.42) translate(-200 -206)">
+                    <path class="tooth draw" d="M200 110 C180 96 150 92 136 110 C120 130 122 170 132 200 C140 225 146 260 152 300 C155 318 172 320 176 300 C182 270 186 245 200 245 C214 245 218 270 224 300 C228 320 245 318 248 300 C254 260 260 225 268 200 C278 170 280 130 264 110 C250 92 220 96 200 110 Z"/>
+                  </g></g>
+                  <g transform="translate(92 74)"><path class="spark k1" d="M0 -12 C1 -4 4 -1 12 0 C4 1 1 4 0 12 C-1 4 -4 1 -12 0 C-4 -1 -1 -4 0 -12Z"/></g>
+                  <g transform="translate(236 60)"><path class="spark k2" d="M0 -12 C1 -4 4 -1 12 0 C4 1 1 4 0 12 C-1 4 -4 1 -12 0 C-4 -1 -1 -4 0 -12Z"/></g>
+                  <g transform="translate(326 128)"><path class="spark k3" d="M0 -12 C1 -4 4 -1 12 0 C4 1 1 4 0 12 C-1 4 -4 1 -12 0 C-4 -1 -1 -4 0 -12Z"/></g>
+                </svg>
+
+                <!-- 2 · Prothèse et occlusion: jaws close, contact points light up -->
+                <svg class="scene scene--bite" viewBox="0 0 400 300">
+                  <line class="ln faint plane" x1="40" y1="150" x2="360" y2="150"/>
+                  <g class="jaw upper">
+                    <rect class="tooth" x="86" y="56" width="52" height="64" rx="16"/>
+                    <rect class="tooth" x="146" y="56" width="52" height="68" rx="16"/>
+                    <rect class="tooth" x="206" y="56" width="52" height="68" rx="16"/>
+                    <rect class="tooth" x="266" y="56" width="52" height="64" rx="16"/>
+                    <rect class="gum" x="70" y="38" width="264" height="32" rx="16"/>
+                  </g>
+                  <g class="jaw lower">
+                    <rect class="tooth" x="86" y="180" width="52" height="64" rx="16"/>
+                    <rect class="tooth crown" x="146" y="176" width="52" height="68" rx="16"/>
+                    <rect class="tooth" x="206" y="176" width="52" height="68" rx="16"/>
+                    <rect class="tooth" x="266" y="180" width="52" height="64" rx="16"/>
+                    <rect class="gum" x="70" y="230" width="264" height="32" rx="16"/>
+                  </g>
+                  <g class="contacts">
+                    <circle cx="112" cy="150" r="4"/><circle cx="172" cy="150" r="4"/>
+                    <circle cx="232" cy="150" r="4"/><circle cx="292" cy="150" r="4"/>
+                  </g>
+                </svg>
+
+                <!-- 3 · Radiologie: scan line sweeps, canals revealed, cone-beam orbit -->
+                <svg class="scene scene--xray" viewBox="0 0 400 300">
+                  <defs>
+                    <linearGradient id="scanGlow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#3D6BE0" stop-opacity="0"/>
+                      <stop offset="1" stop-color="#3D6BE0" stop-opacity=".22"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="ln corner" d="M108 50 V34 H124 M276 34 H292 V50 M292 250 V266 H276 M124 266 H108 V250"/>
+                  <ellipse class="ln faint orbit" cx="200" cy="150" rx="150" ry="38"/>
+                  <g transform="translate(200 150) scale(.7) translate(-200 -206)">
+                    <path class="tooth" d="M200 110 C180 96 150 92 136 110 C120 130 122 170 132 200 C140 225 146 260 152 300 C155 318 172 320 176 300 C182 270 186 245 200 245 C214 245 218 270 224 300 C228 320 245 318 248 300 C254 260 260 225 268 200 C278 170 280 130 264 110 C250 92 220 96 200 110 Z"/>
+                    <path class="ln canal" d="M200 140 C184 140 176 156 178 180 C180 210 172 250 164 300"/>
+                    <path class="ln canal" d="M200 140 C216 140 224 156 222 180 C220 210 228 250 236 300"/>
+                  </g>
+                  <g class="scan">
+                    <rect x="112" y="4" width="176" height="36" fill="url(#scanGlow)"/>
+                    <line class="ln scanline" x1="112" y1="40" x2="288" y2="40"/>
+                  </g>
+                  <circle class="orbit-dot" r="5">
+                    <animateMotion dur="4s" repeatCount="indefinite" path="M50 150 A150 38 0 1 0 350 150 A150 38 0 1 0 50 150"/>
+                  </circle>
+                </svg>
+
+                <!-- 4 · Parodontie: magnifier sweeps the gum line, bacteria cleared -->
+                <svg class="scene scene--gum" viewBox="0 0 400 300">
+                  <g transform="translate(200 142) scale(.74) translate(-200 -206)">
+                    <path class="tooth" d="M200 110 C180 96 150 92 136 110 C120 130 122 170 132 200 C140 225 146 260 152 300 C155 318 172 320 176 300 C182 270 186 245 200 245 C214 245 218 270 224 300 C228 320 245 318 248 300 C254 260 260 225 268 200 C278 170 280 130 264 110 C250 92 220 96 200 110 Z"/>
+                  </g>
+                  <path class="gum" d="M40 290 V196 C90 196 118 172 148 170 C176 168 184 190 200 190 C216 190 224 168 252 170 C282 172 310 196 360 196 V290 Z"/>
+                  <g class="germs">
+                    <circle cx="122" cy="186" r="4"/><circle cx="150" cy="176" r="4"/><circle cx="174" cy="184" r="4"/>
+                    <circle cx="226" cy="184" r="4"/><circle cx="250" cy="176" r="4"/><circle cx="278" cy="186" r="4"/>
+                  </g>
+                  <g class="lens">
+                    <circle class="lens__glass" cx="200" cy="180" r="30"/>
+                    <line class="ln" x1="221" y1="201" x2="246" y2="226"/>
+                  </g>
+                </svg>
+
+                <!-- 5 · Chirurgie implantaire: screw goes in, abutment + crown drop on -->
+                <svg class="scene scene--implant" viewBox="0 0 400 300">
+                  <rect class="bone" x="60" y="190" width="280" height="94" rx="16"/>
+                  <g class="pores"><circle cx="96" cy="230" r="3"/><circle cx="126" cy="256" r="2.5"/><circle cx="300" cy="226" r="3"/><circle cx="276" cy="258" r="2.5"/><circle cx="150" cy="222" r="2"/><circle cx="252" cy="236" r="2"/></g>
+                  <rect class="gum" x="60" y="176" width="280" height="24" rx="12"/>
+                  <line class="ln faint" x1="200" y1="70" x2="200" y2="284" stroke-dasharray="3 6"/>
+                  <g class="screw">
+                    <path class="tooth" d="M186 198 H214 L210 266 L200 280 L190 266 Z"/>
+                    <path class="ln threads" d="M185 208 L215 214 M185.5 220 L214.5 226 M186.5 232 L213.5 238 M187.5 244 L212.5 250 M188.5 256 L211.5 262"/>
+                    <rect class="tooth" x="183" y="190" width="34" height="9" rx="2"/>
+                  </g>
+                  <rect class="tooth abut" x="191" y="166" width="18" height="25" rx="3"/>
+                  <path class="tooth crown" d="M200 116 C186 104 160 102 150 116 C140 130 142 156 154 170 H246 C258 156 260 130 250 116 C240 102 214 104 200 116 Z"/>
+                </svg>
+
+                <!-- 6 · Esthétique: smile whitens, shade guide steps lighter -->
+                <svg class="scene scene--smile" viewBox="0 0 400 300">
+                  <path class="ln corner" d="M50 44 V28 H66 M334 28 H350 V44 M350 214 V230 H334 M66 230 H50 V214"/>
+                  <path class="gum" d="M80 110 C140 66 260 66 320 110 C260 90 140 90 80 110 Z"/>
+                  <g class="smile">
+                    <rect class="shade" x="82"  y="104" width="34" height="56" rx="14"/>
+                    <rect class="shade" x="116" y="102" width="38" height="62" rx="14"/>
+                    <rect class="shade" x="154" y="98"  width="46" height="72" rx="14"/>
+                    <rect class="shade" x="200" y="98"  width="46" height="72" rx="14"/>
+                    <rect class="shade" x="246" y="102" width="38" height="62" rx="14"/>
+                    <rect class="shade" x="284" y="104" width="34" height="56" rx="14"/>
+                  </g>
+                  <path class="ln lip" d="M60 118 C130 60 270 60 340 118 M60 118 C120 214 280 214 340 118"/>
+                  <g transform="translate(150 120)"><path class="spark k1" d="M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10Z"/></g>
+                  <g transform="translate(262 128)"><path class="spark k2" d="M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10Z"/></g>
+                  <g class="guide">
+                    <rect x="128" y="252" width="20" height="20" rx="5" fill="#E2D3AE"/>
+                    <rect x="152" y="252" width="20" height="20" rx="5" fill="#EADFC2"/>
+                    <rect x="176" y="252" width="20" height="20" rx="5" fill="#F1E9D6"/>
+                    <rect x="200" y="252" width="20" height="20" rx="5" fill="#F6F1E6"/>
+                    <rect x="224" y="252" width="20" height="20" rx="5" fill="#FBF9F4"/>
+                    <rect x="248" y="252" width="20" height="20" rx="5" fill="#FFFFFF"/>
+                    <rect class="guide__ring" x="124" y="248" width="28" height="28" rx="8"/>
+                  </g>
+                </svg>
+
+                <!-- 7 · Aligneurs: crooked teeth straighten, clear aligner slides on -->
+                <svg class="scene scene--align" viewBox="0 0 400 300">
+                  <line class="ln faint" x1="50" y1="106" x2="350" y2="106" stroke-dasharray="3 6"/>
+                  <line class="ln faint" x1="50" y1="194" x2="350" y2="194" stroke-dasharray="3 6"/>
+                  <g class="row">
+                    <rect class="tooth t" style="--r:-9deg; --ty:10px"  x="82"  y="110" width="44" height="80" rx="16"/>
+                    <rect class="tooth t" style="--r:7deg;  --ty:-12px" x="130" y="110" width="44" height="80" rx="16"/>
+                    <rect class="tooth t" style="--r:-4deg; --ty:14px"  x="178" y="110" width="44" height="80" rx="16"/>
+                    <rect class="tooth t" style="--r:11deg; --ty:-6px"  x="226" y="110" width="44" height="80" rx="16"/>
+                    <rect class="tooth t" style="--r:-6deg; --ty:12px"  x="274" y="110" width="44" height="80" rx="16"/>
+                  </g>
+                  <rect class="aligner" x="72" y="100" width="256" height="100" rx="26"/>
+                </svg>
+              </div>
+
+              <div class="stage__dots">
+                <button type="button" class="is-active" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Team: expanding panels ================= -->
+    <section class="team" id="equipe" aria-labelledby="team-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="team-title" class="section-title">L’équipe</h2>
+        </header>
+
+        <div class="crew reveal">
+          <article class="crew__panel is-active">
+            <button type="button" class="crew__head" aria-expanded="true" aria-controls="crew-1">
+              <span class="crew__num">01</span>
+              <span class="crew__plus" aria-hidden="true"></span>
+            </button>
+            <span class="crew__mono" aria-hidden="true">SP</span>
+            <div class="crew__main">
+              <h3 class="crew__name">Dr Sylvie Poulmaire</h3>
+              <p class="crew__role">Docteur en chirurgie dentaire</p>
+              <div class="crew__body" id="crew-1">
+                <div class="crew__inner">
+                  <ul class="crew__list">
+                    <li>Diplômée de la Faculté d'Odontologie de Montpellier</li>
+                    <li>D.U. de Biomatériaux et Systèmes Implantables — Faculté de médecine de Bordeaux II</li>
+                  </ul>
+                  <div class="crew__foot">
+                    <a class="crew__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener">N° Ordre 844008870</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="bio" id="dr-foch" role="tabpanel" aria-labelledby="tab-dr-foch">
-            <h3 class="bio__name">Dr Marie-Hélène Foch</h3>
-            <p class="bio__role">Docteur en chirurgie dentaire</p>
-            <ul class="bio__list">
-              <li>Diplômée de la Faculté d'Odontologie de Toulouse</li>
-              <li>C.E.S. d'Anatomo-pathologie — Paris VII</li>
-              <li>C.E.S. de Parodontologie — Paris VII</li>
-              <li>C.U. Laser — Paris VII</li>
-              <li>C.E.S. d'Occlusodontie — Marseille</li>
-            </ul>
-            <a class="bio__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener"><span>N° Ordre</span> 844012690</a>
+          <article class="crew__panel">
+            <button type="button" class="crew__head" aria-expanded="false" aria-controls="crew-2">
+              <span class="crew__num">02</span>
+              <span class="crew__plus" aria-hidden="true"></span>
+            </button>
+            <span class="crew__mono" aria-hidden="true">MF</span>
+            <div class="crew__main">
+              <h3 class="crew__name">Dr Marie-Hélène Foch</h3>
+              <p class="crew__role">Docteur en chirurgie dentaire</p>
+              <div class="crew__body" id="crew-2">
+                <div class="crew__inner">
+                  <ul class="crew__list">
+                    <li>Diplômée de la Faculté d'Odontologie de Toulouse</li>
+                    <li>C.E.S. d'Anatomo-pathologie — Paris VII</li>
+                    <li>C.E.S. de Parodontologie — Paris VII</li>
+                    <li>C.U. Laser — Paris VII</li>
+                    <li>C.E.S. d'Occlusodontie — Marseille</li>
+                  </ul>
+                  <div class="crew__foot">
+                    <a class="crew__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener">N° Ordre 844012690</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="bio" id="dr-saussine" role="tabpanel" aria-labelledby="tab-dr-saussine">
-            <h3 class="bio__name">Dr Marion Saussine</h3>
-            <p class="bio__role">Docteur en chirurgie dentaire</p>
-            <ul class="bio__list">
-              <li>Diplômée de la Faculté d'Odontologie de Montpellier</li>
-              <li>C.E.U. de Prothèse fixée — Faculté d'Odontologie de Marseille</li>
-              <li>C.E.U. d'Occlusodontie — Marseille</li>
-            </ul>
-            <a class="bio__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener"><span>N° Ordre</span> 844012179</a>
+          <article class="crew__panel">
+            <button type="button" class="crew__head" aria-expanded="false" aria-controls="crew-3">
+              <span class="crew__num">03</span>
+              <span class="crew__plus" aria-hidden="true"></span>
+            </button>
+            <span class="crew__mono" aria-hidden="true">MS</span>
+            <div class="crew__main">
+              <h3 class="crew__name">Dr Marion Saussine</h3>
+              <p class="crew__role">Docteur en chirurgie dentaire</p>
+              <div class="crew__body" id="crew-3">
+                <div class="crew__inner">
+                  <ul class="crew__list">
+                    <li>Diplômée de la Faculté d'Odontologie de Montpellier</li>
+                    <li>C.E.U. de Prothèse fixée — Faculté d'Odontologie de Marseille</li>
+                    <li>C.E.U. d'Occlusodontie — Marseille</li>
+                  </ul>
+                  <div class="crew__foot">
+                    <a class="crew__id" href="https://www.ordre-chirurgiens-dentistes.fr" target="_blank" rel="noopener">N° Ordre 844012179</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <section class="services" id="soins" aria-labelledby="services-title">
-    <!-- Scattered image gallery: positions are % of the board (desktop); mobile uses a staggered two-column flow -->
-    <div class="scatter" aria-hidden="true">
-      <!-- colour and black-and-white images alternate across the board; x/y/w = desktop %, mx/my/mw = mobile %, z = parallax depth -->
-      <figure class="scatter__item" style="--x:5; --y:6; --w:13; --mx:6; --my:0; --mw:38; --z:0.6"><img src="Images/Images_services/service-05.jpg" width="736" height="1041" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:22; --y:0; --w:12; --mx:54; --my:3.37; --mw:34; --z:-0.4"><img src="Images/Images_services/service-01.jpg" width="864" height="1152" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:8; --y:46; --w:12; --mx:10; --my:15.87; --mw:36; --z:0.9"><img src="Images/Images_services/service-09.jpg" width="736" height="1079" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:39; --y:14; --w:20; --mx:14; --my:31.73; --mw:72; --z:-0.2"><img src="Images/Images_services/service-08.jpg" width="595" height="820" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:75; --y:5; --w:16; --mx:50; --my:17.31; --mw:46; --z:0.5"><img src="Images/Images_services/service-11.jpg" width="736" height="692" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:63; --y:0; --w:11; --mx:8; --my:59.13; --mw:34; --z:-0.7"><img src="Images/Images_services/service-02.jpg" width="736" height="920" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:64; --y:42; --w:11; --mx:56; --my:57.21; --mw:34; --z:0.8"><img src="Images/Images_services/service-10.jpg" width="736" height="1104" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:88; --y:44; --w:10; --mx:58; --my:87.02; --mw:32; --z:-0.5"><img src="Images/Images_services/service-04.jpg" width="398" height="528" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:22; --y:62; --w:25; --mx:8; --my:72.6; --mw:70; --z:0.3"><img src="Images/Images_services/service-07.jpg" width="735" height="494" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="scatter__item" style="--x:76; --y:66; --w:12; --mx:10; --my:88.46; --mw:36; --z:-0.8"><img src="Images/Images_services/service-03.jpg" width="440" height="440" alt="" loading="lazy" decoding="async"></figure>
-    </div>
-
-    <div class="services__body">
-      <div class="services__head">
-        <h2 id="services-title" class="services__title">Les soins</h2>
-      </div>
-
-      <ul class="svc">
-        <li class="svc__item">
-          <h3 class="svc__name">Soins adultes et enfants</h3>
-          <div class="svc__text">
-            <p class="svc__desc">Avant tout soin, un temps d’écoute pour établir un plan de traitement personnalisé, accompagné de conseils d’hygiène bucco-dentaire et d’alimentation — pour les adultes comme pour les plus jeunes patients.</p>
-          </div>
-        </li>
-        <li class="svc__item">
-          <h3 class="svc__name">Prothèse et occlusion</h3>
-          <div class="svc__text">
-            <p class="svc__desc">Réhabilitation des rapports dentaires pour un bon fonctionnement de la mastication. Réglage et contrôle de l’occlusion de toutes les prothèses avant leur mise en place.</p>
-          </div>
-        </li>
-        <li class="svc__item">
-          <h3 class="svc__name">Radiologie dentaire</h3>
-          <div class="svc__text">
-            <p class="svc__desc">Radiographie panoramique et imagerie scanner cone beam 3D.</p>
-          </div>
-        </li>
-        <li class="svc__item">
-          <h3 class="svc__name">Parodontie et soins des gencives</h3>
-          <div class="svc__text">
-            <p class="svc__desc">Étude au microscope, lithotritie (assainissement sous-gingival) et thérapie photodynamique au laser.</p>
-          </div>
-        </li>
-        <li class="svc__item">
-          <h3 class="svc__name">Chirurgie implantaire</h3>
-          <div class="svc__text">
-            <p class="svc__desc">Un bloc opératoire dédié à la chirurgie avancée, dans le strict respect de l’hygiène : greffes osseuses, comblements sinusiens et pose d’implants français Biotech, conçus par le Dr Francis Poulmaire et suivis depuis plus de 30 ans.</p>
-          </div>
-        </li>
-        <li class="svc__item">
-          <h3 class="svc__name">Esthétique dentaire</h3>
-          <div class="svc__text">
-            <p class="svc__desc">Analyse du sourire avec support photographique, étude de la dentition et de l’harmonie du bas du visage : éclaircissement dentaire, facettes et coiffes céramo-céramiques. Tous nos travaux prothétiques sont réalisés dans nos locaux.</p>
-          </div>
-        </li>
-        <li class="svc__item">
-          <h3 class="svc__name">Aligneurs invisibles</h3>
-          <div class="svc__text">
-            <p class="svc__desc">Les gouttières transparentes permettent le réalignement des dents.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <footer class="footer">
+  <!-- ================= Footer ================= -->
+  <footer class="footer" id="contact">
     <div class="footer__inner">
-      <div class="footer__brand">
-        <a class="footer__logo" href="#top">
-          <span class="footer__logo-text">
-            <span class="footer__logo-name">Espace 23</span>
-            <span class="footer__logo-sub">Clinique dentaire</span>
-          </span>
-        </a>
-        <p class="footer__tagline">La dentisterie moderne au cœur d’Avignon, depuis 1985.</p>
-        <ul class="footer__contact">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-            <a href="tel:+33490861402">+33 4 90 86 14 02</a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-            <span>Avignon, France</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="footer__actions">
-        <a class="fbtn fbtn--line" href="tel:+33490861402">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-          <span>Appeler <span class="fbtn__num">+33 4 90 86 14 02</span></span>
-        </a>
-        <a class="fbtn fbtn--line" href="https://maps.google.com/?q=23+Rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-          <span>Itinéraire</span>
-        </a>
+      <div class="footer__col footer__col--about">
+        <h2 class="footer__head">Espace 23 — Clinique dentaire</h2>
+        <p>La dentisterie moderne au cœur d’Avignon, depuis 1985.</p>
       </div>
 
       <div class="footer__col">
         <h2 class="footer__head">Horaires</h2>
-        <dl class="footer__hours">
-          <dt>Lundi – Jeudi</dt><dd>9h–13h · 14h–19h</dd>
-          <dt>Vendredi</dt><dd>9h–13h · 14h–18h</dd>
-        </dl>
-        <p class="footer__note">Sur rendez-vous</p>
+        <p>Lundi – Jeudi<br>9h–13h · 14h–19h</p>
+        <p>Vendredi<br>9h–13h · 14h–18h</p>
       </div>
 
       <div class="footer__col">
         <h2 class="footer__head">Adresse</h2>
-        <address class="footer__address">23 Rue de la République<br>84000 Avignon, France</address>
-        <a class="footer__link" href="https://maps.google.com/?q=23+Rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">Itinéraire <span aria-hidden="true">→</span></a>
+        <address>23 Rue de la République<br>84000 Avignon, France</address>
+        <p><a href="https://maps.google.com/?q=23+Rue+de+la+R%C3%A9publique+84000+Avignon+France" target="_blank" rel="noopener">Itinéraire</a> <span aria-hidden="true">→</span></p>
       </div>
 
-      <div class="footer__col footer__col--cta">
+      <div class="footer__col">
         <h2 class="footer__head">Rendez-vous</h2>
-        <p class="footer__note">Prenez rendez-vous par téléphone, du lundi au vendredi.</p>
-        <a class="footer__call" href="tel:+33490861402">
-          <span class="footer__call-num">+33 4 90 86 14 02</span>
-          <span class="footer__call-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
+        <p>Prenez rendez-vous par téléphone, du lundi au vendredi.</p>
+        <p><a href="tel:+33490861402">+33 4 90 86 14 02</a> <span aria-hidden="true">→</span><br>
+        <button type="button" class="footer__book" data-booking>Rendez-vous</button> <span aria-hidden="true">→</span></p>
       </div>
     </div>
-
-    <img class="footer__scene" src="Images/footer.jpg" width="1672" height="546" alt="" loading="lazy">
   </footer>
+  <!-- ================= Booking dialog (front-end simulation, no data leaves the page) ================= -->
+  <dialog class="book" id="booking" aria-labelledby="book-title">
+    <div class="book__top">
+      <button type="button" class="book__icon book__back" aria-label="Étape précédente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <ol class="book__steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      <button type="button" class="book__icon book__close" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="book__body">
+      <!-- 1 · practitioner -->
+      <section class="book__step is-active" data-step="0">
+        <p class="book__kicker">Étape 1 sur 4</p>
+        <h2 class="book__title" id="book-title">Avec quelle praticienne ?</h2>
+        <div class="book__opts" data-group="doc"></div>
+      </section>
+
+      <!-- 2 · reason -->
+      <section class="book__step" data-step="1">
+        <p class="book__kicker">Étape 2 sur 4</p>
+        <h2 class="book__title">Motif de la consultation</h2>
+        <div class="book__opts book__opts--list" data-group="reason"></div>
+      </section>
+
+      <!-- 3 · slot -->
+      <section class="book__step" data-step="2">
+        <p class="book__kicker">Étape 3 sur 4</p>
+        <h2 class="book__title">Choisissez un créneau</h2>
+        <div class="book__days" role="listbox" aria-label="Jour"></div>
+        <div class="book__slots"></div>
+      </section>
+
+      <!-- 4 · details -->
+      <section class="book__step" data-step="3">
+        <p class="book__kicker">Étape 4 sur 4</p>
+        <h2 class="book__title">Vos coordonnées</h2>
+        <p class="book__recap"></p>
+        <form class="book__form" novalidate>
+          <div class="book__row">
+            <label class="field"><span>Prénom</span><input name="first" autocomplete="given-name" required></label>
+            <label class="field"><span>Nom</span><input name="last" autocomplete="family-name" required></label>
+          </div>
+          <label class="field"><span>Téléphone</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="check"><input type="checkbox" name="new"><span>Première visite au cabinet</span></label>
+          <button type="submit" class="book__submit">Confirmer le rendez-vous</button>
+        </form>
+      </section>
+
+      <!-- done -->
+      <section class="book__step book__step--done" data-step="4">
+        <svg class="book__tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+        <h2 class="book__title">Rendez-vous confirmé</h2>
+        <dl class="book__summary"></dl>
+        <div class="book__actions">
+          <button type="button" class="book__ics">Ajouter à mon agenda</button>
+          <button type="button" class="book__done">Fermer</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="book__note">Mode démonstration — aucune donnée n’est transmise.</p>
+  </dialog>
 </body>
 </html>
